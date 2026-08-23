@@ -227,7 +227,7 @@
 <body>
 <div class="wrap">
   <header>
-    <p class="eyebrow">// Panel de dinámica — 14 operativos</p>
+    <p class="eyebrow">// Panel de dinámica — 12 operativos</p>
     <h1>Centro de Operaciones</h1>
     <p class="sub" id="subtitle">Selecciona tu casilla, ingresa tu contraseña y verás solo tu comisión y tus pistas de equipo.</p>
   </header>
@@ -264,17 +264,128 @@
 const STORAGE_KEY = 'equipo-data';
 const PW_KEY = 'equipo-admin-password';
 const DEFAULT_PW = 'equipo2026';
-const N = 14;
-const DEFAULT_COLORS = ['#e8654f','#e8a33d','#e8d33d','#a3e83d','#4fd18a','#4fd1c5','#4f9ed1','#6b6bea','#a34fd1','#d14fa3','#d14f6b','#8b6b4f','#5c6b7a','#c98f4f'];
-const DEFAULT_PROFILE_PW = ['sol01','luna02','rio03','mar04','flor05','cielo06','norte07','sur08','este09','oeste10','luz11','fuego12','agua13','tierra14'];
+const N = 12;
+const DEFAULT_COLORS = ['#e8654f','#e8a33d','#e8d33d','#a3e83d','#4fd18a','#4fd1c5','#4f9ed1','#6b6bea','#a34fd1','#d14fa3','#d14f6b','#8b6b4f'];
+const DEFAULT_PROFILE_PW = ['sol01','luna02','rio03','mar04','flor05','cielo06','norte07','sur08','este09','oeste10','luz11','fuego12'];
+
+const PEOPLE_SEED = [
+  {
+    nombre:'Alfonso',
+    comision:'Comisión liturgia',
+    pistas:[
+      "Habla con tu compañero de comisión para que te diga su primera pista. La tuya es: 'Ustedes son la sal de la Tierra'. No le muestres tus pistas a tu compañero, simplemente haz que confíe en ti. Luego junten la frase que les dio y escríbanla en una hoja.",
+      "A ti te toca explicar qué entiendes con esa frase.",
+      "Te toca dar 2 temas. Alguien de aquí sabe cuáles son, pero tienes que descubrirlo. Derick tiene el tema 'Jesús la única solución'; tienes que darle una pista, piensa bien en ello y en cómo se la darás. Si alguien más lo descubre tendrás una penitencia."
+    ]
+  },
+  {
+    nombre:'Chema',
+    comision:'Comisión liturgia',
+    pistas:[
+      "Habla con tu compañero de comisión para que te diga su primera pista. La tuya es: 'Ustedes son la luz del mundo'. No le muestres tus pistas a tu compañero, simplemente haz que confíe en ti. Luego junten la frase que les dio y escríbanla en una hoja.",
+      "A ti te toca buscar de dónde viene esa frase y cuál es el mensaje completo.",
+      "Te toca dar 1 tema. Alguien de aquí sabe cuál es, pero tienes que descubrirlo. Cuidado porque Alfonso tiene el tema 'María nuestra madre'; tienes que darle una pista, piensa bien cómo lo harás. Si alguien más lo descubre tendrás una penitencia."
+    ]
+  },
+  {
+    nombre:'Carlos',
+    comision:'Comisión material',
+    pistas:[
+      "Habla con tus compañeros de comisión para que te digan cuál ha sido su primera pista. La tuya es: 'Dejen a los niños, y no les impidan que vengan a mí'. Luego junten la frase que les dio y escríbanla en una hoja.",
+      "A ti te toca explicar qué entiendes con la frase.",
+      "Te toca dar 1 tema. Alguien de aquí sabe cuál es, pero tienes que descubrirlo. Francisco tiene el tema 'El pecado y sus consecuencias'; tienes que darle una pista, piensa bien en ello y en cómo se la darás. Si alguien más lo descubre tendrás una penitencia."
+    ]
+  },
+  {
+    nombre:'Rolvin',
+    comision:'Comisión material',
+    pistas:[
+      "Habla con tus compañeros de comisión para que te digan cuál ha sido su primera pista. La tuya es: 'porque el Reino de los cielos'. Luego junten la frase que les dio y escríbanla en una hoja.",
+      "Tú y Francisco deben buscar cuál es la cita, y decir cuál es el mensaje completo.",
+      ""
+    ]
+  },
+  {
+    nombre:'Francisco',
+    comision:'Comisión material',
+    pistas:[
+      "Habla con tus compañeros de comisión para que te digan cuál ha sido su primera pista. La tuya es: 'pertenece a los que son como ellos'. Luego junten la frase que les dio y escríbanla en una hoja.",
+      "Tú y Rolvin deben buscar cuál es la cita, y decir cuál es el mensaje completo.",
+      "Te toca dar 2 temas. Alguien de aquí sabe cuáles son, pero tienes que descubrirlo. Cuidado porque Carlos tiene el tema 'Jesús es el Señor'; tienes que darle una pista, piensa bien cómo lo harás. Si alguien más lo descubre tendrás una penitencia."
+    ]
+  },
+  {
+    nombre:'Edwin',
+    comision:'Comisión dinámicas',
+    pistas:[
+      "Habla con tu compañero de comisión para que te diga su primera pista. La tuya es: 'Jesús nos pide que juguemos en su equipo'. No le muestres tus pistas a tu compañero, simplemente haz que confíe en ti. Luego junten la frase que les dio y escríbanla en una hoja.",
+      "A ti te toca explicar qué entiendes con la frase.",
+      "Te toca dar 1 tema. Alguien de aquí sabe cuál es, pero tienes que descubrirlo. Alfonso tiene el tema 'El Padre nos envía a su espíritu que nos da sus dones'; tienes que darle una pista, piensa bien en ello y en cómo se la darás. Si alguien más lo descubre tendrás una penitencia."
+    ]
+  },
+  {
+    nombre:'Antonio',
+    comision:'Comisión dinámicas',
+    pistas:[
+      "Habla con tu compañero de comisión para que te diga su primera pista. La tuya es: 'Chicos y chicas, por favor.' No le muestres tus pistas a tu compañero, simplemente haz que confíe en ti. Luego junten la frase que les dio y escríbanla en una hoja.",
+      "Tú y Fernando deben buscar cuál es la cita, y decir cuál es el mensaje completo.",
+      "Cuidado porque Edwin tiene el tema 'Seguir a Jesús dejando al hombre viejo'; tienes que darle una pista, piensa bien cómo lo harás. Si alguien más lo descubre tendrás una penitencia."
+    ]
+  },
+  {
+    nombre:'Fernando',
+    comision:'Comisión dinámicas',
+    pistas:[
+      "Habla con tu compañero de comisión para que te diga su primera pista. La tuya es: 'Sean protagonistas, jueguen para adelante'. No le muestres tus pistas a tu compañero, simplemente haz que confíe en ti. Luego junten la frase que les dio y escríbanla en una hoja.",
+      "Tú y Antonio deben buscar cuál es la cita, y decir cuál es el mensaje completo.",
+      ""
+    ]
+  },
+  {
+    nombre:'Cecilio',
+    comision:'Comisión correo',
+    pistas:[
+      "Habla con tu compañero de comisión para que te diga su primera pista. La tuya es: 'Cómo me gustaría una iglesia'. No le muestres tus pistas a tu compañero, simplemente haz que confíe en ti. Luego junten la frase que les dio y escríbanla en una hoja.",
+      "A ti te toca explicar qué entiendes con esa frase.",
+      ""
+    ]
+  },
+  {
+    nombre:'Angel',
+    comision:'Comisión correo',
+    pistas:[
+      "Habla con tu compañero de comisión para que te diga su primera pista. La tuya es: 'pobre y para los pobres'. No le muestres tus pistas a tu compañero, simplemente haz que confíe en ti. Luego junten la frase que les dio y escríbanla en una hoja.",
+      "A ti te toca buscar de dónde viene esa frase y en qué contexto fue dicha.",
+      ""
+    ]
+  },
+  {
+    nombre:'Derick',
+    comision:'Comisión sonido',
+    pistas:[
+      "Habla con tu compañero de comisión para que te diga su primera pista. La tuya es: 'Hagan lío'. No le muestres tus pistas a tu compañero, simplemente haz que confíe en ti. Luego junten la frase que les dio y escríbanla en una hoja.",
+      "A ti te toca explicar qué entiendes con esa frase.",
+      "Te toca dar 1 tema. Alguien de aquí sabe cuál es, pero tienes que descubrirlo. José Manuel tiene el tema 'Compromiso Cristiano'; tienes que darle una pista, piensa bien cómo lo harás. Si alguien más lo descubre tendrás una penitencia."
+    ]
+  },
+  {
+    nombre:'Cristian',
+    comision:'Comisión sonido',
+    pistas:[
+      "Habla con tu compañero de comisión para que te diga su primera pista. Tienes que investigar en qué año se dijo esa frase. No le muestres tus pistas a tu compañero, simplemente haz que confíe en ti. Luego junten la frase que les dio y escríbanla en una hoja.",
+      "A ti te toca buscar de dónde viene esa frase y en qué contexto se dijo.",
+      "Francisco tiene el tema 'Hombres nuevos'; tienes que darle una pista, piensa bien en ello y en cómo se la darás. Si alguien más lo descubre tendrás una penitencia."
+    ]
+  }
+];
 
 function defaultData(){
-  return Array.from({length:N}, (_,i)=>({
+  return PEOPLE_SEED.map((p,i)=>({
     id:i+1,
-    nombre:`Persona ${i+1}`,
+    nombre:p.nombre,
     color: DEFAULT_COLORS[i % DEFAULT_COLORS.length],
-    comision:'',
-    pistas:['','',''],
+    comision:p.comision,
+    pistas:p.pistas,
     pw: DEFAULT_PROFILE_PW[i % DEFAULT_PROFILE_PW.length]
   }));
 }
